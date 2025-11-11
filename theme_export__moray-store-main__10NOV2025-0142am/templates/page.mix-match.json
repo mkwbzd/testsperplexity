@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-page", "settings": {} },
+    "mixmatch_exact": { "type": "product-mixmatch", "settings": { "heading": "MIX & MATCH — LONGSLEEVE + DENIM" } }
+  },
+  "order": ["main", "mixmatch_exact"]
+}

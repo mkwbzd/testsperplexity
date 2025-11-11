@@ -1,0 +1,265 @@
+<style>
+  .custom-liquid {
+    margin-top: 0px;
+    margin-bottom: 45px;
+  }
+
+  .testimonial-slider {
+    max-width: 700px;
+    margin: 60px auto;
+    text-align: center;
+    font-family: inherit;
+    padding: 20px;
+  }
+
+  .testimonial-slide {
+    display: none;
+    padding: 20px;
+  }
+
+  .testimonial-slide.active {
+    display: block;
+  }
+
+  .testimonial-quote {
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    color: black;
+  }
+
+  .testimonial-name {
+    font-weight: bold;
+    margin-bottom: 0.2rem;
+    color: black;
+  }
+
+  .testimonial-location {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .stars {
+    color: gold;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .slider-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 10px;
+  }
+
+  .arrow {
+    cursor: pointer;
+    font-size: 1.5rem;
+    background: #f0f0f0;
+    border-radius: 50%;
+    padding: 10px;
+    user-select: none;
+    color: black;
+    display: inline-block;
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: black;
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+  }
+
+  .dot.active {
+    opacity: 1;
+  }
+
+  @media screen and (min-width: 769px) {
+    .slider-controls .arrow {
+      display: inline-block !important;
+    }
+  }
+</style>
+
+<div class="page-width">
+  <div class="custom-liquid">
+    <div class="testimonial-slider">
+      <div class="testimonial-slide active">
+        <div class="testimonial-quote">
+          "The G6682 jeans are my everyday staple now. Clean fit, soft feel, and they still look brand new after
+          multiple washes. 👌"
+        </div>
+        <div class="testimonial-name">ROBERTO GARCIA</div>
+        <div class="testimonial-location">FROM BARCELONA</div>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="testimonial-slide">
+        <div class="testimonial-quote">
+          "The K9010 jeans have this perfect balance. I throw them on with a tee or blazer and it just works. "
+        </div>
+        <div class="testimonial-name">RILEY VAN DUIJN</div>
+        <div class="testimonial-location">FROM AMSTERDAM</div>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="testimonial-slide">
+        <div class="testimonial-quote">
+          "I didn’t think jeans could feel this good. The Q004 is next-level! It is soft, durable, and looks amazing
+          with literally anything. 🙌"
+        </div>
+        <div class="testimonial-name">ARIA KIM</div>
+        <div class="testimonial-location">FROM SEOUL</div>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="testimonial-slide">
+        <div class="testimonial-quote">
+          "I wore the N043 jeans to a party last week and got 3 compliments. They fit in the perfectly and still feel
+          relaxed. 🔥"
+        </div>
+        <div class="testimonial-name">YASSINE BOULARES</div>
+        <div class="testimonial-location">FROM BRUSSELS</div>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="testimonial-slide">
+        <div class="testimonial-quote">
+          "Honestly, these jeans gave my wardrobe a glow-up. You can just tell they’re made to last and styled to
+          impress. 💯"
+        </div>
+        <div class="testimonial-name">ZOE EVANS</div>
+        <div class="testimonial-location">FROM LONDON</div>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="testimonial-slide">
+        <div class="testimonial-quote">
+          "On point. I’m wearin these everywhere from studio sessions to date night. Straight clean."
+        </div>
+        <div class="testimonial-name">MALIK JOHNSON</div>
+        <div class="testimonial-location">FROM CHICAGO</div>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <div class="slider-controls">
+        <div class="arrow" onclick="prevSlide()">&#8592;</div>
+        <div class="arrow" onclick="nextSlide()">&#8594;</div>
+      </div>
+
+      <div class="dots">
+        <div class="dot active" onclick="goToSlide(0)"></div>
+        <div class="dot" onclick="goToSlide(1)"></div>
+        <div class="dot" onclick="goToSlide(2)"></div>
+        <div class="dot" onclick="goToSlide(3)"></div>
+        <div class="dot" onclick="goToSlide(4)"></div>
+        <div class="dot" onclick="goToSlide(5)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.testimonial-slide');
+  const dots = document.querySelectorAll('.dot');
+
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+      dots[i].classList.toggle('active', i === index);
+    });
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    const next = (currentSlide + 1) % slides.length;
+    showSlide(next);
+  }
+
+  function prevSlide() {
+    const prev = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(prev);
+  }
+
+  function goToSlide(index) {
+    showSlide(index);
+  }
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+      dots[i].classList.toggle('active', i === index);
+    });
+    currentSlide = index;
+  }
+
+  function nextSlide() {
+    const next = (currentSlide + 1) % slides.length;
+    showSlide(next);
+  }
+
+  function prevSlide() {
+    const prev = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(prev);
+  }
+
+  function goToSlide(index) {
+    showSlide(index);
+  }
+
+  // ✅ Swipe functionaliteit op mobiel
+  if (window.innerWidth <= 768) {
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const slider = document.querySelector('.testimonial-slider');
+
+    slider.addEventListener('touchstart', function (e) {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    slider.addEventListener('touchend', function (e) {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      if (touchEndX < touchStartX - 40) {
+        nextSlide();
+      } else if (touchEndX > touchStartX + 40) {
+        prevSlide();
+      }
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Custom Liquid/HTML",
+  "settings": [
+    {
+      "type": "liquid",
+      "id": "custom_liquid",
+      "label": "Liquid/HTML code",
+      "info": "Add app snippets or other code to create advanced customizations"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Liquid/HTML"
+    }
+  ]
+}
+{% endschema %}

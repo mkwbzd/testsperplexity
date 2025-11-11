@@ -1,0 +1,129 @@
+/* ============ aiagent-skin.css (high-contrast user msgs) ============ */
+.aiagent-chat {
+  /* Basis (mag je houden zoals je had) */
+  --chat--color-primary: #0a0a0a;
+  --chat--color-primary-shade-50: #151515;
+  --chat--color-primary-shade-100: #1f1f1f;
+  --chat--color-secondary: #ffffff;
+  --chat--color-secondary-shade-50: #f6f6f6;
+
+  --chat--color-white: #ffffff;
+  --chat--color-light: #f6f6f6;
+  --chat--color-light-shade-50: #eeeeee;
+  --chat--color-light-shade-100: #dcdcdc;
+  --chat--color-medium: #c8c8c8;
+  --chat--color-dark: #0a0a0a;
+  --chat--color-disabled: #8a8a8a;
+  --chat--color-typing: #555555;
+
+  --chat--spacing: 0.9rem;
+  --chat--border-radius: 0.16rem;
+  --chat--transition-duration: 0.2s;
+
+  --chat--window--width: 380px;
+  --chat--window--height: 560px;
+
+  --chat--header--background: var(--chat--color-dark);
+  --chat--header--color: var(--chat--color-secondary);
+  --chat--header--border-bottom: 1px solid #1a1a1a;
+  --chat--heading--font-size: 1.1rem;
+  --chat--subtitle--font-size: 0.9rem;
+  --chat--subtitle--line-height: 1.6;
+
+  --chat--textarea--height: 54px;
+
+  /* *** BELANGRIJK *** — duidelijke tekst bij user-berichten */
+  --chat--message--font-size: 1rem;
+  --chat--message-line-height: 1.75;
+
+  /* BOT */
+  --chat--message--bot--background: var(--chat--color-white);
+  --chat--message--bot--color: var(--chat--color-dark);
+  --chat--message--bot--border: 1px solid #e9e9e9;
+
+  /* USER (hoog contrast) */
+  --chat--message--user--background: #111;   /* net geen zwart */
+  --chat--message--user--color: #fff;        /* helder wit */
+  --chat--message--user--border: 1px solid #222;
+
+  --chat--message--pre--background: #0f0f0f;
+
+  --chat--toggle--background: var(--chat--color-primary);
+  --chat--toggle--hover--background: var(--chat--color-primary-shade-50);
+  --chat--toggle--active--background: var(--chat--color-primary-shade-100);
+  --chat--toggle--color: var(--chat--color-white);
+  --chat--toggle--size: 56px;
+}
+
+/* Neem je thema-font over */
+.aiagent-chat, .aiagent-chat * { font-family: inherit; }
+
+/* --- HARD OVERRIDES voor gevallen waar de widget eigen tint/opacity zet --- */
+/* User bubble: forceer tekst 100% zichtbaar & helder */
+.aiagent-chat [class*="message"][class*="user"],
+.aiagent-chat [data-role="user"],
+.aiagent-chat [data-author="user"],
+.aiagent-chat [data-actor="user"] {
+  color: #fff !important;
+  background: #111 !important;
+  border: 1px solid #222 !important;
+  opacity: 1 !important;
+}
+
+/* Tekst binnen user bubble (ook links/emoji/code) */
+.aiagent-chat [class*="message"][class*="user"] *,
+.aiagent-chat [data-role="user"] * {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+/* Inputveld: zorg dat getypte tekst donker en leesbaar is */
+.aiagent-chat textarea,
+.aiagent-chat input[type="text"],
+.aiagent-chat [class*="composer"] textarea {
+  color: #111 !important;
+  background: #fff !important;
+  border: 1px solid #e3e3e3 !important;
+}
+
+.aiagent-chat textarea::placeholder,
+.aiagent-chat input[type="text"]::placeholder {
+  color: #9a9a9a !important;
+  opacity: 1 !important;
+}
+
+/* Code/inline pre beter leesbaar op dark */
+.aiagent-chat pre, .aiagent-chat code {
+  background: #0f0f0f !important;
+  color: #fff !important;
+}
+
+/* Kleine spacing-tweak zodat bubbels luchtiger staan */
+.aiagent-chat [class*="message"] { margin-bottom: 0.6rem !important; }
+
+/* ==== Header-subtitle helder maken ==== */
+.aiagent-chat [class*="header"],
+.aiagent-chat [data-role="header"],
+.aiagent-chat [data-region="header"] {
+  color: #fff !important;                /* basiskleur header */
+}
+
+/* titel én subtitel in de header */
+.aiagent-chat [class*="header"] .subtitle,
+.aiagent-chat [class*="header"] .sub-title,
+.aiagent-chat [class*="header"] p,
+.aiagent-chat [class*="header"] small,
+.aiagent-chat [data-role="subtitle"],
+.aiagent-chat [data-subtitle] {
+  color: #fff !important;                 /* volle wit */
+  opacity: 1 !important;                  /* geen vervaging */
+  filter: none !important;
+}
+
+/* (optioneel) iets meer gewicht voor leesbaarheid */
+.aiagent-chat [class*="header"] .subtitle,
+.aiagent-chat [class*="header"] p,
+.aiagent-chat [class*="header"] small {
+  font-weight: 500 !important;
+}
+

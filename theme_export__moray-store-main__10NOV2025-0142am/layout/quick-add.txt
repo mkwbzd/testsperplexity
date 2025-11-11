@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ product.title }} — Quick Add</title>
+
+    {{ content_for_header }}
+    <link rel="stylesheet" href="{{ 'main.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'styles.css' | asset_url }}">
+  </head>
+  <body style="margin:0; background:#fff;">
+    <main role="main">
+      {{ content_for_layout }}
+    </main>
+  </body>
+</html>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+
+  // ✅ Overlay functies
+  function showDrawerOverlay(){
+    const overlay=document.getElementById('CartDrawerOverlay');
+    if(overlay) overlay.classList.add('fade-in-drawer','active');
+  }
+  function hideDrawerOverlay(){
+    const overlay=document.getElementById('CartDrawerOverlay');
+    if(overlay) overlay.classList.remove('fade-in-drawer','active');
+  }
+
+  // ✅ Drawer update functie (gekopieerd uit carousel)
+  async function updateCartDrawer(){
+    const cartRes=await fetch('/cart.js');
+    const cart=await cartRes.json();
+    const drawer=document.getElementById('CartDrawer');
+    const content=document.getElementById('CartDrawerContent');
+    if(!drawer || !content) return;
+
+    drawer.classList.add('open');
+    showDrawerOverlay();
+
+    const itemsContainer=document.getElementById('CartDrawerItems');
+    const emptyContainer=document.getElementById('CartDrawerEmpty');
+    const checkoutSection=content.querySelector('.cart-drawer-checkout');
+    if(itemsContainer) itemsContainer.remove();
+    if(emptyContainer) emptyContainer.remove();
+    if(checkoutSection) checkoutSection.remove();
+
+    if(cart.items.length===0){
+      const empty=document.createElement('div');
+      empty.id='CartDrawerEmpty';
+      empty.className='cart-drawer-empty';
+      empty.innerHTML='<p>Your cart is empty.</p>';
+      content.appendChild(empty);
+      hideDrawerOverlay();
+      return;
+    }
+
+    const list=document.createElement('div');
+    list.id='CartDrawerItems';
+    cart.items.forEach(item=>{
+      const div=document.createElement('div');
+      div.className='cart-drawer-item';
+      div.innerHTML=`
+        <div class="cart-drawer-item__img-cont">
+          <img class="cart-drawer-item__img" src="${item.image}" alt="${item.title}">
+        </div>
+        <div class="cart-drawer-item__details">
+          <h4 class="cart-drawer-item__title">${item.product_title} - ${item.variant_title||''}</h4>
+          <p class="cart-drawer-item__final-price">€${(item.final_line_price/100).toFixed(2)} EUR</p>
+        </div>`;
+      list.appendChild(div);
+    });
+    content.appendChild(list);
+
+    const checkout=document.createElement('div');
+    checkout.className='cart-drawer-checkout';
+    checkout.innerHTML=`
+      <p id="CartDrawerTotal" class="cart-drawer__total">Total: €${(cart.total_price/100).toFixed(2)} EUR</p>
+      <form method="POST" action="/checkout">
+        <button type="submit" class="cart-drawer__checkout-btn button">Checkout</button>
+      </form>`;
+    content.appendChild(checkout);
+  }
+
+  // ✅ Add to cart event koppelen aan drawer
+  const form = document.getElementById('QuickAddForm');
+  if(form){
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const id = form.querySelector('input[name="id"]').value;
+      await fetch('/cart/add.js',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({id:id,quantity:1})
+      });
+      updateCartDrawer(); // 🛒 Drawer openen + inhoud verversen
+    });
+  }
+
+});
+</script>

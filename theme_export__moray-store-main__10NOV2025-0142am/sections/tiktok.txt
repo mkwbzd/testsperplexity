@@ -1,0 +1,84 @@
+<div class="tiktok-section-wrapper">
+  <h2 class="tiktok-heading">As seen on TikTok 🎥</h2>
+  <div class="tiktok-carousel-wrapper">
+    <div class="tiktok-carousel">
+      <div class="tiktok-slide">
+        <iframe src="https://www.tiktok.com/embed/v2/7495487033859788054" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+      <div class="tiktok-slide">
+        <iframe src="https://www.tiktok.com/embed/v2/7500306765381209366" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+      <div class="tiktok-slide">
+        <iframe src="https://www.tiktok.com/embed/v2/7472712321652067606" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+    .tiktok-section-wrapper {
+    text-align: center;
+    padding: 0px 20px 45px 20px; /* top right bottom left */
+  }
+
+  .tiktok-heading {
+    font-size: 2rem;
+    margin-bottom: 24px;
+    font-family: inherit;
+    color: black;
+  }
+
+  .tiktok-carousel-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
+  .tiktok-carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px;
+  }
+
+  .tiktok-slide {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+    width: 350px;
+  }
+
+  .tiktok-slide iframe {
+    width: 100%;
+    height: 500px;
+    border-radius: 12px;
+    border: none;
+  }
+
+  @media screen and (max-width: 768px) {
+    .tiktok-slide {
+      width: 280px;
+    }
+
+    .tiktok-slide iframe {
+      height: 450px;
+    }
+
+    .tiktok-carousel-wrapper {
+      justify-content: flex-start;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "TikTok Carousel",
+  "settings": [],
+  "presets": [
+    {
+      "name": "TikTok Carousel",
+      "category": "Media"
+    }
+  ]
+}
+{% endschema %}

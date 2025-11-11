@@ -1,0 +1,196 @@
+<div class="mobile-slider-wrapper">
+  <div class="slider-content">
+    <span class="arrow left" onclick="prevMobileSlide()">←</span>
+
+    <div class="mobile-slider">
+      <div class="feature-box active">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0855/5367/6621/files/world_430x.png?v=1752836686"
+          alt="Shipping Icon"
+          class="feature-icon"
+          width="50"
+          height="50"
+        >
+        <h3>WORLDWIDE SHIPPING</h3>
+        <p>
+          We offer worldwide shipping with reliable track & trace. Every order is fully traceable from our warehouse to
+          your doorstep.
+        </p>
+      </div>
+      <div class="feature-box">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0855/5367/6621/files/headset_430x.png?v=1752836688"
+          alt="Support Icon"
+          class="feature-icon"
+          width="50"
+          height="50"
+        >
+        <h3>CUSTOMER SERVICE</h3>
+        <p>
+          We’re always here to help! Reach out to us anytime via
+          <a href="mailto:Info@moraystore.com">Info@moraystore.com</a> or through our live chatbox. Our support
+          team is ready to assist you with anything you need.
+        </p>
+      </div>
+      <div class="feature-box">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0855/5367/6621/files/lock_430x.png?v=1752836687"
+          alt="Security Icon"
+          class="feature-icon"
+          width="50"
+          height="50"
+        >
+        <h3>SECURED PAYMENTS</h3>
+        <p>
+          We offer secure checkout with Bancontact, Apple Pay, Google Pay, Visa, Mastercard & more. All payments are
+          encrypted for your full protection and peace of mind.
+        </p>
+      </div>
+    </div>
+
+    <span class="arrow right" onclick="nextMobileSlide()">→</span>
+  </div>
+</div>
+
+<style>
+  .mobile-slider-wrapper {
+    padding: 0px 20px 45px 20px;
+    font-family: inherit;
+  }
+
+  .slider-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .mobile-slider {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 10px;
+    text-align: center;
+  }
+
+  .feature-box {
+    flex: 0 0 100%;
+    display: none;
+  }
+
+  .feature-box.active {
+    display: block;
+  }
+
+  .feature-icon {
+    margin-bottom: 12px;
+  }
+
+  .feature-box h3 {
+    font-size: 16px;
+    margin: 10px 0;
+    font-weight: bold;
+  }
+
+  .feature-box p {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 0 10px;
+  }
+
+  .arrow {
+    background: rgba(0, 0, 0, 0.05);
+    color: black;
+    border-radius: 50%;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    user-select: none;
+    display: inline-block;
+    min-width: 32px;
+    text-align: center;
+  }
+
+  /* Desktop: alle 3 naast elkaar, geen pijltjes */
+  @media screen and (min-width: 769px) {
+    .slider-content {
+      justify-content: center;
+    }
+
+    .mobile-slider {
+      max-width: none;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .feature-box {
+      display: block;
+      flex: 0 0 30%;
+      max-width: 30%;
+    }
+
+    .arrow {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  let currentMobileSlide = 0;
+  const mobileSlides = document.querySelectorAll('.mobile-slider .feature-box');
+
+  function updateMobileSlides() {
+    mobileSlides.forEach((slide, index) => {
+      slide.classList.toggle('active', index === currentMobileSlide);
+    });
+  }
+
+  function prevMobileSlide() {
+    currentMobileSlide = (currentMobileSlide - 1 + mobileSlides.length) % mobileSlides.length;
+    updateMobileSlides();
+  }
+
+  function nextMobileSlide() {
+    currentMobileSlide = (currentMobileSlide + 1) % mobileSlides.length;
+    updateMobileSlides();
+  }
+
+  // ✅ Swipe functionaliteit op mobiel
+  if (window.innerWidth <= 768) {
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const slider = document.querySelector('.mobile-slider');
+
+    slider.addEventListener('touchstart', function (e) {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    slider.addEventListener('touchend', function (e) {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      if (touchEndX < touchStartX - 40) {
+        nextMobileSlide();
+      } else if (touchEndX > touchStartX + 40) {
+        prevMobileSlide();
+      }
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Service Features",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Service Features",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

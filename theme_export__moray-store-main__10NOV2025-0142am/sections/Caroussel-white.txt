@@ -1,0 +1,355 @@
+{% comment %}
+  Moray Shoppable Carousel — LIGHT variant (volledig werkend)
+  ✅ Witte achtergrond
+  ✅ Zwarte tekst + zwarte knoppen
+  ✅ Drawer-cart logic behouden
+  ✅ Autoplay enkel op mobiel
+  ✅ Geen wit einde meer (naadloos oneindig scrollen)
+{% endcomment %}
+
+<section class="moray-carousel-dark">
+  <h2 class="moray-carousel-dark__heading">{{ section.settings.heading }}</h2>
+
+  <div class="swiper moray-carousel-dark__swiper">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        {% assign product = all_products[block.settings.product] %}
+        <div class="swiper-slide moray-carousel-dark__slide">
+          
+          <!-- Outfitfoto -->
+          <div class="moray-carousel-dark__image">
+            {% if block.settings.image %}
+              <img src="{{ block.settings.image | img_url: '800x' }}" alt="{{ product.title }}">
+            {% endif %}
+            {% if product %}
+              <div class="moray-carousel-dark__mini">
+                <img src="{{ product.featured_image | img_url: '150x' }}" alt="{{ product.title }}">
+              </div>
+            {% endif %}
+          </div>
+
+          {% if product %}
+            <div class="moray-carousel-dark__info">
+              <p class="moray-carousel-dark__title">{{ product.title }}</p>
+            </div>
+
+            <!-- Add to cart form -->
+            <form class="moray-carousel-dark__form add-to-cart-form" data-product-handle="{{ product.handle }}">
+              <div class="moray-carousel-dark__row">
+                {% for option in product.options_with_values %}
+                  <select class="moray-carousel-dark__select variant-select" name="options[{{ option.name }}]">
+                    {% for value in option.values %}
+                      <option value="{{ value }}">{{ value }}</option>
+                    {% endfor %}
+                  </select>
+                {% endfor %}
+                <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+                <button type="submit" class="moray-carousel-dark__btn add-to-cart-btn">
+                  Add to Cart — {{ product.price | money }}
+                </button>
+              </div>
+            </form>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shoppable (Light)",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Creators Wearing Our Pieces!" }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Outfit image" },
+        { "type": "product", "id": "product", "label": "Linked product" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [{ "name": "Shoppable Carousel (Light)" }]
+}
+{% endschema %}
+
+<style>
+/* 🌤 LIGHT VERSION STYLES */
+.moray-carousel-dark {
+  background:#fff;
+  color:#000;
+  padding:60px 0;
+  text-align:center;
+}
+.moray-carousel-dark__heading {
+  font-size:28px;
+  font-weight:700;
+  margin-bottom:45px;
+  color:#000;
+  letter-spacing:.5px;
+}
+.moray-carousel-dark__slide {
+  background:#fff;
+  border-radius:14px;
+  padding:18px;
+  transition:transform .3s ease, box-shadow .3s ease;
+  position:relative;
+  box-shadow:0 0 15px rgba(0,0,0,.08);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  height:480px;
+  width:300px!important;
+}
+.moray-carousel-dark__slide:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+.moray-carousel-dark__image {position:relative;}
+.moray-carousel-dark__image img {
+  width:100%;
+  border-radius:10px;
+  object-fit:cover;
+  height:400px;
+}
+.moray-carousel-dark__mini {
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  background:#fff;
+  border-radius:8px;
+  padding:5px;
+  box-shadow:0 0 6px rgba(0,0,0,.25);
+}
+.moray-carousel-dark__mini img {
+  width:55px;
+  height:55px;
+  border-radius:6px;
+  object-fit:cover;
+}
+.moray-carousel-dark__info {
+  margin-top:14px;
+  text-align:center;
+}
+.moray-carousel-dark__title {
+  font-size:16px;
+  font-weight:700;
+  color:#000;
+  margin:0 0 10px 0;
+  min-height:40px;
+}
+.moray-carousel-dark__row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:auto;
+  padding-top:8px;
+}
+.moray-carousel-dark__select {
+  flex:1;
+  padding:10px;
+  background:#f9f9f9;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font-size:14px;
+  color:#000;
+  height:44px;
+}
+.moray-carousel-dark__btn {
+  background:#000;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:6px;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+  transition:all .3s ease;
+  white-space:nowrap;
+  flex-shrink:0;
+  height:44px;
+}
+.moray-carousel-dark__btn:hover {
+  background:#333;
+  color:#fff;
+}
+.moray-carousel-dark__swiper .swiper-slide {
+  margin-right:20px!important;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const swiperEl = document.querySelector('.moray-carousel-dark__swiper');
+  const slides = swiperEl.querySelectorAll('.swiper-slide');
+  const slideCount = slides.length;
+  const isMobile = window.innerWidth <= 768;
+
+  /* 🧩 DUPLICATE FIX voor naadloos scrollen */
+  // Als er te weinig slides zijn, klonen we ze zodat loop perfect blijft
+  if (slideCount > 0 && slideCount < 15) {
+    const wrapper = swiperEl.querySelector('.swiper-wrapper');
+    const cloneCount = Math.ceil(15 / slideCount);
+    for (let i = 0; i < cloneCount; i++) {
+      slides.forEach(s => wrapper.appendChild(s.cloneNode(true)));
+    }
+  }
+
+  /* 🌀 Swiper init */
+  new Swiper('.moray-carousel-dark__swiper',{
+    slidesPerView:2.2,
+    spaceBetween:20,
+    loop:true,
+    autoplay: isMobile ? { delay:3000 } : false,
+    speed: 700,
+    breakpoints:{
+      768:{slidesPerView:3},
+      1024:{slidesPerView:4}
+    }
+  });
+
+  /* === Drawer cart logic behouden === */
+  function showDrawerOverlay(){
+    const overlay=document.getElementById('CartDrawerOverlay');
+    if(overlay) overlay.classList.add('fade-in-drawer','active');
+  }
+  function hideDrawerOverlay(){
+    const overlay=document.getElementById('CartDrawerOverlay');
+    if(overlay) overlay.classList.remove('fade-in-drawer','active');
+  }
+
+  async function updateCartDrawer(){
+    const cartRes=await fetch('/cart.js');
+    const cart=await cartRes.json();
+    const drawer=document.getElementById('CartDrawer');
+    const content=document.getElementById('CartDrawerContent');
+    if(!drawer || !content) return;
+
+    drawer.classList.add('open');
+    showDrawerOverlay();
+
+    const itemsContainer=document.getElementById('CartDrawerItems');
+    const emptyContainer=document.getElementById('CartDrawerEmpty');
+    const checkoutSection=content.querySelector('.cart-drawer-checkout');
+    if(itemsContainer) itemsContainer.remove();
+    if(emptyContainer) emptyContainer.remove();
+    if(checkoutSection) checkoutSection.remove();
+
+    if(cart.items.length===0){
+      const empty=document.createElement('div');
+      empty.id='CartDrawerEmpty';
+      empty.className='cart-drawer-empty';
+      empty.innerHTML='<p>Your cart is empty.</p>';
+      content.appendChild(empty);
+      hideDrawerOverlay();
+      return;
+    }
+
+    const list=document.createElement('div');
+    list.id='CartDrawerItems';
+    cart.items.forEach(item=>{
+      const div=document.createElement('div');
+      div.className='cart-drawer-item';
+      div.innerHTML=`
+        <div class="cart-drawer-item__img-cont">
+          <img class="cart-drawer-item__img" src="${item.image}" alt="${item.title}">
+        </div>
+        <div class="cart-drawer-item__details">
+          <h4 class="cart-drawer-item__title">${item.product_title} - ${item.variant_title||''}</h4>
+          <p class="cart-drawer-item__final-price">€${(item.final_line_price/100).toFixed(2)} EUR</p>
+          <div class="cart-drawer-item__quantity">
+            <div class="quantity-wrapper-drawer" data-key="${item.key}" data-quantity="${item.quantity}">
+              <button class="cart-drawer__quantity-btn cart-drawer__quantity-btn-minus" type="button">−</button>
+              <span class="cart-drawer__quantity-value">${item.quantity}</span>
+              <button class="cart-drawer__quantity-btn cart-drawer__quantity-btn-plus" type="button">+</button>
+            </div>
+          </div>
+          <button class="cart-drawer-item__remove-link" type="button" data-key="${item.key}">Remove</button>
+        </div>`;
+      list.appendChild(div);
+    });
+    content.appendChild(list);
+
+    const checkout=document.createElement('div');
+    checkout.className='cart-drawer-checkout';
+    checkout.innerHTML=`
+      <p id="CartDrawerTotal" class="cart-drawer__total">Total: €${(cart.total_price/100).toFixed(2)} EUR</p>
+      <form method="POST" action="/checkout">
+        <button type="submit" class="cart-drawer__checkout-btn button">Checkout</button>
+      </form>`;
+    content.appendChild(checkout);
+
+    list.querySelectorAll('.cart-drawer__quantity-btn-plus').forEach(btn=>{
+      btn.addEventListener('click',async()=>{
+        const key=btn.parentElement.dataset.key;
+        const qty=parseInt(btn.parentElement.dataset.quantity)+1;
+        await fetch('/cart/change.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:key,quantity:qty})});
+        updateCartDrawer();
+      });
+    });
+    list.querySelectorAll('.cart-drawer__quantity-btn-minus').forEach(btn=>{
+      btn.addEventListener('click',async()=>{
+        const key=btn.parentElement.dataset.key;
+        const qty=Math.max(0,parseInt(btn.parentElement.dataset.quantity)-1);
+        await fetch('/cart/change.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:key,quantity:qty})});
+        updateCartDrawer();
+      });
+    });
+    list.querySelectorAll('.cart-drawer-item__remove-link').forEach(btn=>{
+      btn.addEventListener('click',async()=>{
+        const key=btn.dataset.key;
+        await fetch('/cart/change.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:key,quantity:0})});
+        updateCartDrawer();
+      });
+    });
+  }
+
+  document.querySelectorAll('.moray-carousel-dark__form').forEach(form=>{
+    const priceBtn=form.querySelector('.moray-carousel-dark__btn');
+    const select=form.querySelector('.moray-carousel-dark__select');
+    const hiddenId=form.querySelector('input[name="id"]');
+    const handle=form.dataset.productHandle;
+
+    async function updateVariant(){
+      try{
+        const res=await fetch(`/products/${handle}.js`);
+        const product=await res.json();
+        const selectedTitle=Array.from(form.querySelectorAll('.moray-carousel-dark__select')).map(s=>s.value).join(' / ');
+        const variant=product.variants.find(v=>v.title===selectedTitle);
+        if(variant){
+          hiddenId.value=variant.id;
+          priceBtn.innerHTML=`Add to Cart — €${(variant.price/100).toFixed(2)}`;
+        }
+      }catch(e){console.warn('Variant update failed',e);}
+    }
+
+    select?.addEventListener('change',updateVariant);
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const id=hiddenId.value;
+      await fetch('/cart/add.js',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({id:id,quantity:1})
+      });
+      updateCartDrawer();
+    });
+  });
+
+  const overlay=document.getElementById('CartDrawerOverlay');
+  if(overlay){
+    overlay.addEventListener('click',()=>{
+      document.getElementById('CartDrawer')?.classList.remove('open');
+      hideDrawerOverlay();
+    });
+  }
+});
+</script>
